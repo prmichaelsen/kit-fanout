@@ -1,0 +1,44 @@
+/* @prmichaelsen/kit-fanout default styles. Override the --hf-* custom
+   properties on .hf-layer (or any ancestor) to theme it. */
+.hf-scrim { position: fixed; inset: 0; background: var(--hf-scrim, rgba(0, 0, 0, .8)); touch-action: none; }
+.hf-layer {
+  position: fixed; inset: 0; pointer-events: none; touch-action: none;
+  --hf-acc: #4f8fd8; --hf-hi: #8cc0ff; --hf-bg: #000; --hf-sel: #0b1f3a; --hf-ring: rgba(47, 107, 240, .12);
+}
+.hf-bub {
+  position: absolute; width: var(--hf-colw, 104px); margin-left: calc(var(--hf-colw, 104px) / -2);
+  margin-top: -30px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;
+  pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; animation: hf-pop .18s ease-out both;
+}
+@keyframes hf-pop { from { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 40px)) scale(.4); } }
+.hf-disc {
+  width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; border: 1px solid var(--hf-acc); background: var(--hf-sel);
+  color: var(--hf-hi); box-shadow: 0 0 0 4px var(--hf-ring); transition: transform .12s, box-shadow .12s;
+}
+.hf-lab {
+  font-size: 12px; font-weight: 500; color: var(--hf-hi); text-align: center; line-height: 15px;
+  max-width: 100%; min-height: 15px; text-shadow: 0 0 1px var(--hf-bg), 0 0 6px rgba(140, 192, 255, .5);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+.hf-bub.add .hf-disc { border-style: dashed; background: transparent; color: var(--hf-acc); box-shadow: none; }
+.hf-bub.add .hf-lab { color: var(--hf-acc); text-shadow: none; }
+.hf-bub.cat .hf-disc { border-width: 2px; }
+.hf-bub.centre { pointer-events: none; }
+.hf-bub.centre .hf-disc { border-width: 2px; box-shadow: 0 0 0 4px var(--hf-ring), 0 0 14px rgba(79, 143, 216, .5); }
+.hf-bub.ctl .hf-disc { background: var(--hf-bg); }
+.hf-bub.back .hf-disc svg { transition: transform .15s; }
+.hf-bub.hot .hf-disc, .hf-bub:focus-visible .hf-disc {
+  transform: scale(1.14); box-shadow: 0 0 0 4px var(--hf-ring), 0 0 18px var(--hf-acc); outline: none;
+}
+.hf-bub:focus { outline: none; }
+.hf-bub.landed .hf-disc { animation: hf-land .7s ease-out; }
+@keyframes hf-land {
+  0% { box-shadow: 0 0 0 4px var(--hf-ring), 0 0 0 0 var(--hf-hi); }
+  40% { box-shadow: 0 0 0 4px var(--hf-ring), 0 0 0 10px rgba(140, 192, 255, .35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hf-bub, .hf-bub.landed .hf-disc { animation: none; }
+}
